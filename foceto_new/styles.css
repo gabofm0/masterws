@@ -1,0 +1,151 @@
+body {
+    background: linear-gradient(to right, #dfe9f3, #ffffff);
+}
+
+.login-card {
+    width: 350px;
+    border-radius: 10px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.seccion {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+/* ================================
+   RESET Y CONFIGURACIÓN GLOBAL
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+/* ================================
+   CONTENEDOR PRINCIPAL
+================================ */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+}
+
+/* ================================
+   LAYOUT FLEXIBLE
+================================ */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.column {
+  flex: 1 1 300px;
+  background: #ffffff;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+/* ================================
+   IMÁGENES Y MEDIOS
+================================ */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ================================
+   TIPOGRAFÍA RESPONSIVE
+================================ */
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
+
+p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+/* ================================
+   BOTONES
+================================ */
+button {
+  padding: 0.7rem 1.3rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* ================================
+   FORMULARIOS
+================================ */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* ================================
+   MEDIA QUERIES
+================================ */
+
+/* MÓVILES */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  .row {
+    flex-direction: column;
+  }
+}
+
+/* TABLETS */
+@media (min-width: 601px) and (max-width: 900px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* ESCRITORIO */
+@media (min-width: 901px) {
+  body {
+    font-size: 16px;
+  }
+}

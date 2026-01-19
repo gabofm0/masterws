@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenido - Hospital</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+body {
+    background: #ecfeff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Secciones con padding y borde suave */
+.seccion {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Títulos adaptativos */
+.seccion h3 {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+/* Párrafos con buena lectura */
+.seccion p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Ajustes del navbar en móviles */
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 576px) {
+    .seccion {
+        padding: 15px;
+    }
+    .seccion h2 {
+        font-size: 1.5rem;
+    }
+    .seccion h3 {
+        font-size: 1.2rem;
+    }
+    .seccion p {
+        font-size: 0.95rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="bienvenido.html">Hospital Gabo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li>
+                <li class="nav-item"><a class="nav-link" href="citas.html">Citas</a></li>
+                <li class="nav-item"><a class="nav-link" href="auditoria.html">Auditoría</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_clinico.html">Historial Clínico</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_ginecologico.html">Historial Ginecológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+                <li class="nav-item"><a class="nav-link" href="metodos.html">Métodos Anticonceptivos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pacientes.html">Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="vacunas.html">Vacunas</a></li>
+                <li class="nav-item"><a class="nav-link" href="consultas.html">Consultas</a></li>
+                <li class="nav-item"><a class="nav-link" href="andrologico.html">Andrológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="documentos.html">Documentos P</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="container-fluid mt-4 px-3 px-md-5">
+
+    <div class="seccion text-center">
+        <h2 class="text-primary mb-3">Bienvenido al Sistema del Hospital</h2>
+        <p>
+            Este sistema está diseñado para gestionar información relacionada con la salud reproductiva, 
+            citas, historiales médicos, estudios y control de pacientes.
+        </p>
+    </div>
+
+    <div class="seccion">
+        <h3>¿Qué es la Salud Reproductiva?</h3>
+        <p>
+            La salud reproductiva se refiere al bienestar físico, mental y social en todo lo relacionado 
+            con el sistema reproductivo. Incluye la capacidad de disfrutar de una vida sexual satisfactoria 
+            y segura, decidir si tener hijos, cuándo y con qué frecuencia.
+        </p>
+    </div>
+
+    <div class="seccion">
+        <h3>Planeación Familiar</h3>
+        <p>
+            La planeación familiar permite a las personas decidir cuántos hijos tener y el momento 
+            adecuado para su nacimiento. Los métodos anticonceptivos ayudan a prevenir embarazos 
+            no planificados y a proteger la salud.
+        </p>
+    </div>
+
+    <div class="seccion">
+        <h3>Derechos Reproductivos</h3>
+        <p>
+            Todas las personas tienen derecho a recibir información clara, acceso a servicios médicos, 
+            elegir métodos anticonceptivos, tener control sobre su fertilidad y recibir atención 
+            médica respetuosa y confidencial.
+        </p>
+    </div>
+
+    <div class="seccion">
+        <h3>Salud Sexual</h3>
+        <p>
+            La salud sexual implica educación, prevención de enfermedades de transmisión sexual, 
+            consentimiento, respeto y relaciones seguras. Es esencial para el desarrollo físico 
+            y emocional de las personas.
+        </p>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Agrega esto en el <head> de tu HTML -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Fondo general para los formularios */
+body {
+    background: #ecfeff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor de formularios */
+.form-container {
+    max-width: 500px; /* Ajustable según tus necesidades */
+    margin: 40px auto; /* Centrado vertical y horizontal */
+    padding: 25px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Títulos de los formularios */
+.form-container h2 {
+    text-align: center;
+    color: #0f766e;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Inputs y selects */
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Botón de submit */
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #0f766e;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: #14b8a6;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 576px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    .form-container h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+    background-color: #0f766e;
+    color: white;
+    padding: 30px 0;
+}
+
+.footer h5 {
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #d1fae5;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer hr {
+    border-color: rgba(255, 255, 255, 0.2);
+    margin: 20px 0;
+}
+
+/* Footer responsivo */
+@media (max-width: 576px) {
+    .footer {
+        text-align: center;
+    }
+}
+
+</style>
+
+<!-- FOOTER -->
+<footer class="footer mt-5">
+    <div class="container-fluid px-3 px-md-5">
+        <div class="row text-center text-md-start">
+
+            <div class="col-md-4 mb-3">
+                <h5>Hospital Gabo</h5>
+                <p>
+                    Sistema integral para la gestión de salud reproductiva,
+                    atención médica y control de pacientes.
+                </p>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Enlaces</h5>
+                <ul class="footer-links">
+                    <li><a href="bienvenido.html">Inicio</a></li>
+                    <li><a href="usuarios.html">Usuarios</a></li>
+                    <li><a href="roles.html">Roles</a></li>
+                    <li><a href="citas.html">Citas</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <h5>Contacto</h5>
+                <p>Email: contacto@hospitalgabo.com</p>
+                <p>Teléfono: +52 000 000 0000</p>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center small">
+            © 2026 Hospital Gabo — Todos los derechos reservados
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial Clínico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="bienvenido.html">Hospital Gabo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                 <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li>
+                <li class="nav-item"><a class="nav-link" href="citas.html">Citas</a></li>
+           <li class="nav-item"><a class="nav-link" href="auditoria.html">Auditoria</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_clinico.html">Historial Clínico</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_ginecologico.html">Historial Ginecológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+                <li class="nav-item"><a class="nav-link" href="metodos.html">Métodos Anticonceptivos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pacientes.html">Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="vacunas.html">Vacunas</a></li>
+                <li class="nav-item"><a class="nav-link" href="consultas.html">Consultas</a></li>
+                 <li class="nav-item"><a class="nav-link" href="andrologico.html">Andrologico</a></li>
+                <li class="nav-item"><a class="nav-link" href="documentos.html">Documentos P</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5>Registrar Historial Clínico</h5>
+        </div>
+
+        <div class="card-body">
+            <form id="formHistorial">
+
+                <div class="row g-3">
+
+                    <div class="col-md-2">
+                        <label>ID Historial</label>
+                        <input type="number" id="id_historial" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>ID Paciente</label>
+                        <input type="number" id="id_paciente" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Grupo Sanguíneo</label>
+                        <input type="text" id="grupo_sanguineo" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Alergias</label>
+                        <input type="text" id="alergias" class="form-control">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Enfermedades Crónicas</label>
+                        <input type="text" id="enfermedades_cronicas" class="form-control">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Cirugías</label>
+                        <input type="text" id="cirujias" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Antecedentes Familiares</label>
+                        <input type="text" id="antecedentes_familiares" class="form-control">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Medicamentos Actuales</label>
+                        <input type="text" id="medicamentos_actuales" class="form-control">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Notas</label>
+                        <input type="text" id="notas" class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5>Lista Historial Clínico</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered text-center" id="tablaHistorial">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID Historial</th>
+                        <th>ID Paciente</th>
+                        <th>Grupo Sanguíneo</th>
+                        <th>Alergias</th>
+                        <th>Enfermedades Crónicas</th>
+                        <th>Cirugías</th>
+                        <th>Antecedentes Familiares</th>
+                        <th>Medicamentos Actuales</th>
+                        <th>Notas</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("formHistorial").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData();
+    formData.append("id_historial", document.getElementById("id_historial").value);
+    formData.append("id_paciente", document.getElementById("id_paciente").value);
+    formData.append("grupo_sanguineo", document.getElementById("grupo_sanguineo").value);
+    formData.append("alergias", document.getElementById("alergias").value);
+    formData.append("enfermedades_cronicas", document.getElementById("enfermedades_cronicas").value);
+    formData.append("cirujias", document.getElementById("cirujias").value);
+    formData.append("antecedentes_familiares", document.getElementById("antecedentes_familiares").value);
+    formData.append("medicamentos_actuales", document.getElementById("medicamentos_actuales").value);
+    formData.append("notas", document.getElementById("notas").value);
+
+    fetch("guardar_historial.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "ok") {
+            let tabla = document.querySelector("#tablaHistorial tbody");
+            let fila = tabla.insertRow();
+
+            fila.insertCell(0).innerText = document.getElementById("id_historial").value;
+            fila.insertCell(1).innerText = document.getElementById("id_paciente").value;
+            fila.insertCell(2).innerText = document.getElementById("grupo_sanguineo").value;
+            fila.insertCell(3).innerText = document.getElementById("alergias").value;
+            fila.insertCell(4).innerText = document.getElementById("enfermedades_cronicas").value;
+            fila.insertCell(5).innerText = document.getElementById("cirujias").value;
+            fila.insertCell(6).innerText = document.getElementById("antecedentes_familiares").value;
+            fila.insertCell(7).innerText = document.getElementById("medicamentos_actuales").value;
+            fila.insertCell(8).innerText = document.getElementById("notas").value;
+            fila.insertCell(9).innerHTML = `<button class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">Eliminar</button>`;
+
+            document.getElementById("formHistorial").reset();
+            alert("Historial clínico guardado en MySQL");
+        } else {
+            alert("Error al guardar en MySQL");
+        }
+    })
+    .catch(error => alert("Error de conexión: " + error));
+});
+</script>
+
+</body>
+</html>

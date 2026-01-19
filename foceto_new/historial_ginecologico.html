@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial Ginecológico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="bienvenido.html">Hospital Gabo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li>
+                <li class="nav-item"><a class="nav-link" href="citas.html">Citas</a></li>
+           <li class="nav-item"><a class="nav-link" href="auditoria.html">Auditoria</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_clinico.html">Historial Clínico</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_ginecologico.html">Historial Ginecológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+                <li class="nav-item"><a class="nav-link" href="metodos.html">Métodos Anticonceptivos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pacientes.html">Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="vacunas.html">Vacunas</a></li>
+                <li class="nav-item"><a class="nav-link" href="consultas.html">Consultas</a></li>
+                 <li class="nav-item"><a class="nav-link" href="andrologico.html">Andrologico</a></li>
+                <li class="nav-item"><a class="nav-link" href="documentos.html">Documentos P</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5>Registrar Historial Ginecológico</h5>
+        </div>
+
+        <div class="card-body">
+            <form id="formGine">
+
+                <div class="row g-3">
+
+                    <div class="col-md-2">
+                        <label>ID Gine</label>
+                        <input type="number" id="id_gine" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>ID Paciente</label>
+                        <input type="number" id="id_paciente" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Método Anticonceptivo Actual</label>
+                        <input type="text" id="metodo_anticonceptivo_actual" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Menarquia</label>
+                        <input type="text" id="menorquia" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Menopausia</label>
+                        <input type="text" id="menopausia" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Ciclos Regulares</label>
+                        <input type="text" id="ciclos_regulares" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Duración Ciclo (días)</label>
+                        <input type="number" id="duracion_ciclo_dias" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Dolor Menstrual</label>
+                        <input type="text" id="dolor_mestrual" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Embarazo</label>
+                        <input type="number" id="embarazo" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Partos</label>
+                        <input type="number" id="partos" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Cesáreas</label>
+                        <input type="number" id="cesareas" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label>Abortos</label>
+                        <input type="number" id="abortos" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Última Citología</label>
+                        <input type="date" id="ultima_citologia" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label>Notas</label>
+                        <input type="text" id="notas" class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5>Lista Historial Ginecológico</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered text-center" id="tablaGine">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID Gine</th>
+                        <th>ID Paciente</th>
+                        <th>Método Anticonceptivo Actual</th>
+                        <th>Menarquia</th>
+                        <th>Menopausia</th>
+                        <th>Ciclos Regulares</th>
+                        <th>Duración Ciclo (días)</th>
+                        <th>Dolor Menstrual</th>
+                        <th>Embarazo</th>
+                        <th>Partos</th>
+                        <th>Cesáreas</th>
+                        <th>Abortos</th>
+                        <th>Última Citología</th>
+                        <th>Notas</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("formGine").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData();
+    formData.append("id_gine", document.getElementById("id_gine").value);
+    formData.append("id_paciente", document.getElementById("id_paciente").value);
+    formData.append("metodo_anticonceptivo_actual", document.getElementById("metodo_anticonceptivo_actual").value);
+    formData.append("menorquia", document.getElementById("menorquia").value);
+    formData.append("menopausia", document.getElementById("menopausia").value);
+    formData.append("ciclos_regulares", document.getElementById("ciclos_regulares").value);
+    formData.append("duracion_ciclo_dias", document.getElementById("duracion_ciclo_dias").value);
+    formData.append("dolor_mestrual", document.getElementById("dolor_mestrual").value);
+    formData.append("embarazo", document.getElementById("embarazo").value);
+    formData.append("partos", document.getElementById("partos").value);
+    formData.append("cesareas", document.getElementById("cesareas").value);
+    formData.append("abortos", document.getElementById("abortos").value);
+    formData.append("ultima_citologia", document.getElementById("ultima_citologia").value);
+    formData.append("notas", document.getElementById("notas").value);
+
+    fetch("guardar_gine.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "ok") {
+            let tabla = document.querySelector("#tablaGine tbody");
+            let fila = tabla.insertRow();
+
+            fila.insertCell(0).innerText = document.getElementById("id_gine").value;
+            fila.insertCell(1).innerText = document.getElementById("id_paciente").value;
+            fila.insertCell(2).innerText = document.getElementById("metodo_anticonceptivo_actual").value;
+            fila.insertCell(3).innerText = document.getElementById("menorquia").value;
+            fila.insertCell(4).innerText = document.getElementById("menopausia").value;
+            fila.insertCell(5).innerText = document.getElementById("ciclos_regulares").value;
+            fila.insertCell(6).innerText = document.getElementById("duracion_ciclo_dias").value;
+            fila.insertCell(7).innerText = document.getElementById("dolor_mestrual").value;
+            fila.insertCell(8).innerText = document.getElementById("embarazo").value;
+            fila.insertCell(9).innerText = document.getElementById("partos").value;
+            fila.insertCell(10).innerText = document.getElementById("cesareas").value;
+            fila.insertCell(11).innerText = document.getElementById("abortos").value;
+            fila.insertCell(12).innerText = document.getElementById("ultima_citologia").value;
+            fila.insertCell(13).innerText = document.getElementById("notas").value;
+            fila.insertCell(14).innerHTML = `<button class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">Eliminar</button>`;
+
+            document.getElementById("formGine").reset();
+            alert("Historial ginecológico guardado en MySQL");
+        } else {
+            alert("Error al guardar en MySQL");
+        }
+    })
+    .catch(error => alert("Error de conexión: " + error));
+});
+</script>
+
+</body>
+</html>

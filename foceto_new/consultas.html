@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas Médicas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="bienvenido.html">Hospital Gabo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li>
+                <li class="nav-item"><a class="nav-link" href="citas.html">Citas</a></li>
+           <li class="nav-item"><a class="nav-link" href="auditoria.html">Auditoria</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_clinico.html">Historial Clínico</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_ginecologico.html">Historial Ginecológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+                <li class="nav-item"><a class="nav-link" href="metodos.html">Métodos Anticonceptivos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pacientes.html">Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="vacunas.html">Vacunas</a></li>
+                <li class="nav-item"><a class="nav-link" href="consultas.html">Consultas</a></li>
+                 <li class="nav-item"><a class="nav-link" href="andrologico.html">Andrologico</a></li>
+                <li class="nav-item"><a class="nav-link" href="documentos.html">Documentos P</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- FORMULARIO -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Registrar Consulta Médica</h5>
+        </div>
+        <div class="card-body">
+            <form id="formConsulta">
+                <div class="row g-3">
+
+                    <div class="col-md-2">
+                        <label class="form-label">ID Consulta</label>
+                        <input type="number" id="id_consulta" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">ID Cita</label>
+                        <input type="number" id="id_cita" class="form-control">
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">ID Paciente</label>
+                        <input type="number" id="id_paciente" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label">ID Médico</label>
+                        <input type="number" id="id_medico" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Fecha</label>
+                        <input type="datetime-local" id="fecha" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="form-label">Motivo de la consulta</label>
+                        <textarea id="motivo_consulta" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Signos vitales</label>
+                        <textarea id="signos_vitales" class="form-control" rows="2" placeholder="TA, FC, FR, Temp"></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Examen físico</label>
+                        <textarea id="examen_fisico" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Diagnóstico</label>
+                        <textarea id="diagnostico" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Tratamiento</label>
+                        <textarea id="tratamiento" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Receta</label>
+                        <textarea id="receta" class="form-control" rows="2"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success">
+                        Registrar Consulta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TABLA -->
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Consultas Registradas</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-striped table-hover text-center" id="tablaConsultas">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Cita</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Fecha</th>
+                        <th>Diagnóstico</th>
+                        <th>Tratamiento</th>
+                        <th>Receta</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("formConsulta").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let tabla = document.querySelector("#tablaConsultas tbody");
+    let fila = tabla.insertRow();
+
+    fila.insertCell(0).innerText = id_consulta.value;
+    fila.insertCell(1).innerText = id_cita.value;
+    fila.insertCell(2).innerText = id_paciente.value;
+    fila.insertCell(3).innerText = id_medico.value;
+    fila.insertCell(4).innerText = fecha.value;
+    fila.insertCell(5).innerText = diagnostico.value;
+    fila.insertCell(6).innerText = tratamiento.value;
+    fila.insertCell(7).innerText = receta.value;
+
+    let acciones = fila.insertCell(8);
+    acciones.innerHTML = `
+        <button class="btn btn-warning btn-sm me-1" onclick="editar(this)">Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="eliminar(this)">Eliminar</button>
+    `;
+
+    this.reset();
+});
+
+function eliminar(btn) {
+    if (confirm("¿Eliminar consulta?")) {
+        btn.closest("tr").remove();
+    }
+}
+
+function editar(btn) {
+    let c = btn.closest("tr").children;
+
+    id_consulta.value = c[0].innerText;
+    id_cita.value = c[1].innerText;
+    id_paciente.value = c[2].innerText;
+    id_medico.value = c[3].innerText;
+    fecha.value = c[4].innerText;
+    diagnostico.value = c[5].innerText;
+    tratamiento.value = c[6].innerText;
+    receta.value = c[7].innerText;
+
+    btn.closest("tr").remove();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Agrega esto en el <head> de tu HTML -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Fondo general para los formularios */
+body {
+    background: #ecfeff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor de formularios */
+.form-container {
+    max-width: 500px; /* Ajustable según tus necesidades */
+    margin: 40px auto; /* Centrado vertical y horizontal */
+    padding: 25px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Títulos de los formularios */
+.form-container h2 {
+    text-align: center;
+    color: #0f766e;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Inputs y selects */
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Botón de submit */
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #0f766e;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: #14b8a6;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 576px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    .form-container h2 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</body>
+</html>

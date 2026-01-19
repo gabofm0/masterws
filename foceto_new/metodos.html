@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Métodos Anticonceptivos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="bienvenido.html">Hospital Gabo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="usuarios.html">Usuarios</a></li>
+                <li class="nav-item"><a class="nav-link" href="roles.html">Roles</a></li>
+                <li class="nav-item"><a class="nav-link" href="citas.html">Citas</a></li>
+           <li class="nav-item"><a class="nav-link" href="auditoria.html">Auditoria</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_clinico.html">Historial Clínico</a></li>
+                <li class="nav-item"><a class="nav-link" href="historial_ginecologico.html">Historial Ginecológico</a></li>
+                <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+                <li class="nav-item"><a class="nav-link" href="metodos.html">Métodos Anticonceptivos</a></li>
+                <li class="nav-item"><a class="nav-link" href="pacientes.html">Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="vacunas.html">Vacunas</a></li>
+                <li class="nav-item"><a class="nav-link" href="consultas.html">Consultas</a></li>
+                 <li class="nav-item"><a class="nav-link" href="andrologico.html">Andrologico</a></li>
+                <li class="nav-item"><a class="nav-link" href="documentos.html">Documentos P</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5>Registrar Método Anticonceptivo</h5>
+        </div>
+
+        <div class="card-body">
+            <form id="formMetodo">
+
+                <div class="row g-3">
+                    <div class="col-md-2">
+                        <label>ID Método</label>
+                        <input type="number" id="id_metodos" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label>Tipo</label>
+                        <input type="text" id="tipo" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label>Descripción</label>
+                        <input type="text" id="descripcion" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h5>Lista de Métodos</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered text-center" id="tablaMetodos">
+                <thead class="table-primary">
+                    <tr>
+                        <th>ID Método</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("formMetodo").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData();
+    formData.append("id_metodos", document.getElementById("id_metodos").value);
+    formData.append("nombre", document.getElementById("nombre").value);
+    formData.append("tipo", document.getElementById("tipo").value);
+    formData.append("descripcion", document.getElementById("descripcion").value);
+
+    fetch("guardar_metodo.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        if (data.trim() === "ok") {
+
+            let tabla = document.querySelector("#tablaMetodos tbody");
+            let fila = tabla.insertRow();
+
+            fila.insertCell(0).innerText = document.getElementById("id_metodos").value;
+            fila.insertCell(1).innerText = document.getElementById("nombre").value;
+            fila.insertCell(2).innerText = document.getElementById("tipo").value;
+            fila.insertCell(3).innerText = document.getElementById("descripcion").value;
+            fila.insertCell(4).innerHTML = `<button class="btn btn-danger btn-sm" onclick="this.closest('tr').remove()">Eliminar</button>`;
+
+            document.getElementById("formMetodo").reset();
+            alert("Método guardado en MySQL");
+
+        } else {
+            alert("Error al guardar en MySQL");
+        }
+    })
+    .catch(error => alert("Error de conexión: " + error));
+});
+</script>
+
+</body>
+</html>

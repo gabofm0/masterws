@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="styles.css">
+<title>Login - Hospital</title>
+<style>
+/* Fondo y tipografía */
+body {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Formulario como tarjeta centrada */
+form {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 350px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* Título */
+h2 {
+    text-align: center;
+    color: #0f766e;
+    margin-bottom: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+input:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 10px rgba(15,118,110,0.3);
+    outline: none;
+}
+
+/* Botón */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #0f766e;
+    color: #fff;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+button:hover {
+    background: #0ea19c;
+    transform: translateY(-2px);
+}
+
+/* Link de registro */
+a {
+    text-decoration: none;
+    color: #0f766e;
+    font-weight: 500;
+}
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+<form onsubmit="login(); return false;">
+<h2>🏥 Login</h2>
+<input type="text" id="gabo" placeholder="Usuario" required>
+<input type="password" id="1234" placeholder="Contraseña" required>
+<button>Ingresar</button>
+<p style="text-align:center">
+<a href="registro.html">Registrarse</a>
+</p>
+</form>
+
+<script>
+function login(){
+ let u=document.getElementById("gabo").value;
+ let p=document.getElementById("1234").value;
+
+ if(localStorage.getItem(u)===p){
+    window.location="bienvenido.html";
+ }else{
+    alert("Usuario o contraseña incorrectos");
+ }
+}
+</script>
+<!-- Agrega esto en el <head> de tu HTML -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* Fondo general para los formularios */
+body {
+    background: #ecfeff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor de formularios */
+.form-container {
+    max-width: 500px; /* Ajustable según tus necesidades */
+    margin: 40px auto; /* Centrado vertical y horizontal */
+    padding: 25px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Títulos de los formularios */
+.form-container h2 {
+    text-align: center;
+    color: #0f766e;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Inputs y selects */
+.form-container input,
+.form-container select,
+.form-container textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+/* Botón de submit */
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #0f766e;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: #14b8a6;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 576px) {
+    .form-container {
+        padding: 20px;
+        margin: 20px;
+    }
+    .form-container h2 {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</body>
+</html>
